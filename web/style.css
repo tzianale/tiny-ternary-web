@@ -1,0 +1,134 @@
+/* A picture-book page: three flat colours, the same three as the weights (-1, 0, +1). */
+@font-face { font-family: "Story Primer"; src: url("story-primer-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Story Primer"; src: url("story-primer-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #ffd02e;
+  --field: #ffe58a;
+  --ink: #1b1a17;
+  --ink-soft: #4c4010;
+  --blue: #1746c7;
+  --blue-dark: #0f3396;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+::selection { background: var(--blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font: 1rem/1.5 "Story Primer", "Trebuchet MS", Verdana, sans-serif;
+  caret-color: var(--blue);
+}
+h1, p, figure, fieldset { margin: 0; padding: 0; border: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--blue-dark); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 4rem) clamp(1.25rem, 5vw, 4.5rem) 3rem;
+  display: grid;
+  grid-template: "head page" auto "form page" 1fr / 19rem minmax(0, 1fr);
+  column-gap: clamp(2.5rem, 7vw, 7rem);
+  row-gap: 2rem;
+}
+header { grid-area: head; }
+h1 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -.01em; }
+header p { margin-top: .5rem; text-wrap: pretty; }
+
+/* controls */
+form { grid-area: form; display: grid; gap: 1.5rem; align-content: start; }
+label, legend { display: block; padding: 0; font-weight: 700; }
+.field > label, legend { margin-bottom: .4rem; }
+textarea, #seed {
+  width: 100%;
+  padding: .6rem .8rem;
+  color: var(--blue-dark);
+  background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1.125rem;
+}
+textarea { display: block; resize: none; }
+textarea:focus-visible, #seed:focus-visible { outline-offset: 0; border-color: var(--blue); }
+.note { font-size: .9375rem; color: var(--ink-soft); }
+.note:not(:empty) { margin-top: .4rem; }
+
+.choice { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.choice label { position: relative; font-weight: 400; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }
+.choice span { display: grid; place-items: center; min-height: 3rem; transition: background-color .15s; }
+.choice label:hover span { background: var(--field); }
+.choice input:checked + span { background: var(--ink); color: var(--paper); }
+.choice:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.seed { display: flex; gap: .5rem; }
+#seed { font-variant-numeric: tabular-nums; }
+button {
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  color: #fff;
+  background: var(--blue);
+  border: 0;
+  border-radius: 6px;
+  font: 700 1.125rem/1 "Story Primer", "Trebuchet MS", Verdana, sans-serif;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+button:hover { background: var(--blue-dark); }
+button:active { background: var(--ink); }
+button:disabled { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 2px var(--ink-soft); cursor: default; }
+.quiet { flex: none; width: 3.25rem; padding: 0; display: grid; place-items: center; color: var(--ink); background: none; border: 2px solid var(--ink); }
+.quiet:hover { color: var(--ink); background: var(--field); }
+.quiet svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the story */
+.page { grid-area: page; min-width: 0; }
+#story {
+  max-width: 34em;
+  font-size: clamp(1.375rem, 1.05rem + 1.15vw, 2rem);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+#given { color: var(--blue-dark); }
+#caret { display: inline-block; width: .5em; height: .95em; margin-left: .08em; vertical-align: -.12em; background: var(--ink); }
+#caret[hidden] { display: none; }
+#status { margin-top: 1rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* the weights */
+canvas { display: block; width: 100%; height: 7rem; image-rendering: pixelated; }
+figcaption { padding: .8rem clamp(1.25rem, 5vw, 4.5rem) 1.25rem; font-size: .9375rem; }
+figcaption b { margin: 0 .15em; padding: 0 .3em; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--ink); }
+.minus { background: var(--blue); color: #fff; }
+.plus { background: var(--ink); color: var(--paper); }
+.noscript { padding: 1.25rem; font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #caret { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+}
+
+@media (max-width: 50rem) {
+  main { grid-template: "head" "form" "page" / minmax(0, 1fr); row-gap: 1.5rem; padding-bottom: 6.5rem; }
+  form { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+  form > :first-child { grid-column: 1 / -1; }
+  #seed-note { display: none; }
+  /* Write / Stop stays under the thumb while the story runs down the page */
+  #go { position: fixed; z-index: 1; inset: auto 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
+  button:disabled { background: var(--paper); }
+  figure { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  canvas { height: 5rem; }
+}
