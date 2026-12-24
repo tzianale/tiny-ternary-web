@@ -1,0 +1,27 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      WASM_BINDGEN: 0.2.130
+      WASM_BINDGEN_SHA256: 9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component clippy --component rustfmt --target wasm32-unknown-unknown && rustup default stable
+      - name: Install wasm-bindgen
+        run: |
+          name=wasm-bindgen-$WASM_BINDGEN-x86_64-unknown-linux-musl
+          curl -sSfLO https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$WASM_BINDGEN/$name.tar.gz
+          echo "$WASM_BINDGEN_SHA256  $name.tar.gz" | sha256sum -c
+          tar xzf $name.tar.gz
+          echo "$PWD/$name" >> "$GITHUB_PATH"
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets
+      - run: cargo test --locked
+      - run: ./build.sh
+      - run: node tests/wasm.mjs
