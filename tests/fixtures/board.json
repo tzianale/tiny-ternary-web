@@ -1,0 +1,4 @@
+[
+{"source": "power-up story read from the board on 2026-12-21; board_test.py: MATCH", "typed": "", "seed": 1, "complete": true, "text": "Teddy was a curious boy who loved to draw. He always wanted to play with the people in the park and play with his toys. One day, he saw a deep castle. The boy was curious and he was so excited to explore. He decided to make a special place for being very tired and he was always disappointed."},
+{"source": "typed line and answer copied from the serial port, tiny-ternary-lm README; the README does not give the seed: this is the only one of the 2^32 that writes this text", "typed": "Once upon a time, a little dog", "seed": 3280613237, "complete": false, "text": " named Tim went for a walk in the park. Tim was very happy. He saw a big, pretty dress. He wanted to play with the ball. Max asked, \"Can I try to play with the ball and the balloon?\""}
+]
