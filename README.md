@@ -1,8 +1,12 @@
 # Tiny ternary LM in the browser
 
 The language model of [tiny-ternary-lm](https://github.com/tzianale/tiny-ternary-lm), which runs inside a
-small FPGA, as a static web page. Type the start of a story; the same opening and seed give the text the
-board writes. Rust compiled to WebAssembly, integers only, no server.
+small chip, as a web page. Type the start of a story and it writes the rest, exactly as the chip would.
+Rust compiled to WebAssembly, whole numbers only, no server.
+
+**[Try it](https://tzialexis.ch/projects/tiny-ternary-lm/)** ("Now you try")
+
+![The page after writing a story](docs/screenshot.png)
 
 ## Run
 
@@ -41,7 +45,7 @@ Rebuild the fixtures with `tools/make_fixtures.py` and `tools/make_rtl_fixtures.
 - **Typed text** is handled as in `top.v`: printable ASCII, 47 characters. `golden.py` alone would turn
   other characters into `?`. The page first replaces curly quotes and accents with plain ones.
 - **"Chip" speed** is an average, 23 tokens/s: clock cycles of the 14 simulated stories at 50 MHz. The one
-  long board recording agrees (314 tokens in 14 s). The FPGA repo says ~29, counting that story as 400 tokens.
+  long board recording agrees (314 tokens in 14 s).
   The real board also pauses every 32 tokens or so to re-read its context; the page does not.
 - It is a toy that only knows children's stories, with a 64-token memory.
 

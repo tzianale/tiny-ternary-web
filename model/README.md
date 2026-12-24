@@ -6,5 +6,5 @@ by `tools/convert_model.py` without changing a value. The file layout is describ
 
 Weights and the 512-token vocabulary were trained by the author on
 [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) (Eldan & Li 2023, licence
-CDLA-Sharing-1.0). The network shape follows *stories260K* of
+CDLA-Sharing-1.0) and are MIT licensed, like the repo they come from. The network shape follows *stories260K* of
 [llama2.c](https://github.com/karpathy/llama2.c); no weights, vocabulary or code come from there.

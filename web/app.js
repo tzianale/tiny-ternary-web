@@ -19,8 +19,8 @@ function cleanOpening() {
     opening.setSelectionRange(end, end);
   }
   const dropped = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2010-\u2026\u2032\u2033\u2212]/g, "");
-  if (/[^\s!-~]/.test(dropped)) note.textContent = "The chip only knows plain English characters.";
-  else if (clean.length >= MAX_CHARS) note.textContent = `The chip takes ${MAX_CHARS} characters.`;
+  if (/[^\s!-~]/.test(dropped)) note.textContent = "Only plain English letters work here.";
+  else if (clean.length >= MAX_CHARS) note.textContent = `That’s the limit: ${MAX_CHARS} characters.`;
   else note.textContent = "";
 }
 
@@ -29,7 +29,7 @@ function preview() {
   given.textContent = opening.value;
   written.textContent = "";
   caret.hidden = false;
-  status.textContent = opening.value ? "" : "No opening: the chip starts its own story.";
+  status.textContent = opening.value ? "" : "Leave it empty and the AI starts its own story.";
 }
 
 opening.addEventListener("input", (event) => {
@@ -60,9 +60,9 @@ $("shuffle").addEventListener("click", () => {
 const seconds = (s) => (s < 1 ? `${Math.max(1, Math.round(s * 1000))} ms` : `${s.toFixed(1)} s`);
 const ENDINGS = {
   story: "The end.",
-  limit: "Cut at 400 tokens, like on the chip.",
+  limit: "It stops here, just like the chip.",
   stopped: "Stopped.",
-  error: "The model stopped working. Reload the page.",
+  error: "Something went wrong. Reload the page.",
 };
 
 async function write() {
@@ -94,7 +94,7 @@ async function write() {
   caret.hidden = true;
   go.textContent = "Write";
   status.textContent = result.end === "error" ? ENDINGS.error
-    : `${ENDINGS[result.end]} ${result.tokens} tokens in ${seconds(result.seconds)}.`;
+    : `${ENDINGS[result.end]} Written in ${seconds(result.seconds)}.`;
 }
 
 form.addEventListener("submit", (event) => {
@@ -124,12 +124,12 @@ function drawWeights(weights) {
 
 cleanOpening();
 preview();
-status.textContent = "Loading the model…";
+status.textContent = "Loading…";
 try {
   const { weights } = await teller.ready;
   status.textContent = "";
   go.disabled = false;
   drawWeights(weights);
 } catch {
-  status.textContent = "The model did not load. Reload the page to try again.";
+  status.textContent = "The AI did not load. Reload the page to try again.";
 }

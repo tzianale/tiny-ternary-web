@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tiny ternary LM</title>
-  <meta name="description" content="A story-writing language model made for a small FPGA chip, running in your browser.">
+  <meta name="description" content="A small story-writing AI made for a tiny chip, running in your browser.">
   <meta name="theme-color" content="#ffd02e">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,13 +15,13 @@
 <body>
   <main>
     <header>
-      <h1>Tiny ternary LM</h1>
-      <p>Start a story. A model made for a small <a href="https://github.com/tzianale/tiny-ternary-lm">FPGA chip</a> writes the rest.</p>
+      <h1>Start a story.</h1>
+      <p>A small AI made for a <a href="https://tzialexis.ch/projects/tiny-ternary-lm/">tiny chip</a> writes the rest.</p>
     </header>
 
     <form id="form">
       <div class="field">
-        <label for="opening">Your opening</label>
+        <label for="opening">Your first words</label>
         <textarea id="opening" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" aria-describedby="note">Once upon a time, a little dog</textarea>
         <p id="note" class="note" role="status"></p>
       </div>
@@ -30,20 +30,20 @@
         <legend>Speed</legend>
         <div class="choice">
           <label><input type="radio" name="speed" value="board" checked><span>Chip</span></label>
-          <label><input type="radio" name="speed" value="full"><span>Full</span></label>
+          <label><input type="radio" name="speed" value="full"><span>Fast</span></label>
         </div>
       </fieldset>
 
       <div class="field">
-        <label for="seed">Seed</label>
+        <label for="seed">Story number</label>
         <div class="seed">
           <input id="seed" type="text" inputmode="numeric" autocomplete="off" maxlength="10" value="1" aria-describedby="seed-note">
           <button type="button" id="shuffle" class="quiet">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.300 4-3M13.500 10c1-1.700 2.200-3 4-3H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>
-            <span class="sr">Random seed</span>
+            <span class="sr">Pick a random number</span>
           </button>
         </div>
-        <p id="seed-note" class="note">Same opening and seed, same story.</p>
+        <p id="seed-note" class="note">Change it to get a different story.</p>
       </div>
 
       <button type="submit" id="go" disabled>Write</button>
@@ -51,13 +51,13 @@
 
     <section class="page" aria-label="Story">
       <p id="story"><span id="given"></span><span id="written"></span><span id="caret" aria-hidden="true"></span></p>
-      <p id="status" role="status">Loading the model…</p>
+      <p id="status" role="status">Loading…</p>
     </section>
   </main>
 
   <figure>
-    <canvas id="weights" role="img" aria-label="Every weight of the model as one coloured dot"></canvas>
-    <figcaption>The whole model: 271,872 weights, each <b class="minus">−1</b>, <b class="zero">0</b> or <b class="plus">+1</b>. Nothing you type leaves your browser.</figcaption>
+    <canvas id="weights" role="img" aria-label="The numbers inside the AI as coloured dots"></canvas>
+    <figcaption>The inside of the AI: 271,872 numbers, each just <b class="minus">−1</b>, <b class="zero">0</b> or <b class="plus">+1</b>. Nothing you type leaves your browser.</figcaption>
   </figure>
   <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
 </body>
